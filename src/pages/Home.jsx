@@ -17,7 +17,7 @@ const Home = () => {
         <p className="hero-eyebrow">HEY THERE, I'M AKSHIT PAL</p>
 
         <h1>
-          SOFTWARE &
+          SOFTWARE
           <span>DEVELOPER</span>
         </h1>
       </motion.div>
