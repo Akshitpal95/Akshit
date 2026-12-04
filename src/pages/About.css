@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&display=swap');
+
+.about-page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 60px 7%;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 80px;
+}
+
+/* Editorial poster */
+
+.about-poster {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  background: var(--green);
+  overflow: hidden;
+}
+
+/* Subtle poster texture */
+
+.about-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.5'/%3E%3C/svg%3E");
+  z-index: 6;
+}
+
+/* Oversized background lettering */
+
+.poster-background {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.18;
+  z-index: -1;
+}
+
+.poster-background span {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(90px, 12vw, 180px);
+  line-height: 0.95;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cream);
+  transform: translateX(-15px);
+}
+
+/* Name typography */
+
+.poster-name {
+  position: absolute;
+  top: 10%;
+  right: 7%;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(65px, 7vw, 115px);
+  line-height: 0.8;
+  color: var(--yellow);
+  letter-spacing: -5px;
+  z-index: 2;
+}
+
+.poster-name span {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+
+/* Main portrait */
+
+.poster-portrait {
+  position: absolute;
+  width: 90%;
+  height: 83%;
+  bottom: 0;
+  left: 5%;
+  object-fit: contain;
+  object-position: bottom;
+  z-index: 3;
+  filter: drop-shadow(12px 12px 18px #00000030);
+}
+
+/* Handwritten annotations */
+
+.poster-note {
+  position: absolute;
+  font-family: 'Caveat', cursive;
+  color: var(--cream);
+  font-size: 23px;
+  line-height: 1.05;
+  z-index: 4;
+}
+
+.note-one {
+  top: 7%;
+  left: 5%;
+  transform: rotate(-8deg);
+}
+
+.note-two {
+  top: 43%;
+  right: 4%;
+  transform: rotate(7deg);
+}
+
+.note-three {
+  bottom: 17%;
+  left: 5%;
+  transform: rotate(-6deg);
+}
+
+/* Decorative sticker */
+
+.poster-sticker {
+  position: absolute;
+  right: 6%;
+  bottom: 8%;
+  width: 110px;
+  height: 110px;
+  background: var(--orange);
+  color: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 5px 8px 15px #00000030;
+  z-index: 5;
+}
+
+.poster-sticker span {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.poster-location {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 3px;
+  z-index: 4;
+}
+
+/* Biography section */
+
+.about-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.about-content h1 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(55px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  margin: 25px 0 30px;
+}
+
+.about-content h1 em {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.about-interests span {
+  border: 1px solid var(--black);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+}
+
+.about-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  background: var(--black);
+  color: var(--cream);
+  padding: 16px 25px;
+  border-radius: 40px;
+  transition: 0.3s ease;
+}
+
+.about-button:hover {
+  background: var(--orange);
+  transform: translateY(-4px);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .about-poster {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .about-page {
+    padding: 30px 5%;
+  }
+
+  .about-poster {
+    min-height: 480px;
+  }
+
+  .poster-name {
+    font-size: 60px;
+    letter-spacing: -2px;
+  }
+
+  .poster-note {
+    font-size: 17px;
+  }
+
+  .poster-sticker {
+    width: 85px;
+    height: 85px;
+  }
+
+  .poster-sticker svg {
+    width: 28px;
+  }
+
+  .about-content h1 {
+    letter-spacing: -2px;
+  }
+}

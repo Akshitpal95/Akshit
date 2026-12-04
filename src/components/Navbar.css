@@ -1,0 +1,99 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 6%;
+  position: relative;
+  z-index: 100;
+}
+
+/* Personal logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.logo svg {
+  color: var(--orange);
+}
+
+/* Navigation */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:not(.contact-btn)::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--orange);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Contact button */
+
+.contact-btn {
+  background: var(--yellow);
+  padding: 12px 22px;
+  border-radius: 30px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.contact-btn:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
+}
+
+/* Mobile menu */
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--black);
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 30px;
+    flex-direction: column;
+    box-shadow: 0 10px 20px #00000010;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 85vh;
+  max-width: 1500px;
+  margin: auto;
+  padding: 50px 6% 0;
+  overflow: hidden;
+}
+
+/* Oversized typography */
+
+.hero-heading {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-heading h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(64px, 12vw, 180px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.hero-heading h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--black);
+}
+
+/* Portrait */
+
+.hero-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: min(38vw, 500px);
+  height: 75%;
+  object-fit: contain;
+  object-position: bottom;
+  z-index: 3;
+}
+
+/* Introduction */
+
+.hero-intro {
+  position: absolute;
+  left: 6%;
+  bottom: 12%;
+  max-width: 220px;
+  z-index: 4;
+}
+
+.hero-intro p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 15px 0 25px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--black);
+  color: var(--cream);
+  padding: 14px 22px;
+  border-radius: 40px;
+  font-size: 12px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.hero-btn:hover {
+  background: var(--orange);
+  transform: translateY(-4px);
+}
+
+/* Signature */
+
+.hero-signature {
+  position: absolute;
+  right: 6%;
+  bottom: 37%;
+  z-index: 4;
+}
+
+.hero-signature h3 {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hero-signature p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Abstract 3D spheres */
+
+.sphere {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffb18a,
+    #ec632c 45%,
+    #942d08 90%
+  );
+  box-shadow: 12px 18px 25px #00000020;
+  z-index: 2;
+}
+
+.sphere-one {
+  width: 85px;
+  height: 85px;
+  top: 8%;
+  right: 5%;
+}
+
+.sphere-two {
+  width: 45px;
+  height: 45px;
+  bottom: 30%;
+  left: 25%;
+}
+
+/* Abstract 3D ring */
+
+.decorative-ring {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 28px solid #e6602c;
+  border-radius: 50%;
+  right: 6%;
+  bottom: 5%;
+  box-shadow:
+    inset 8px 8px 12px #8b290b,
+    10px 15px 25px #00000025;
+  z-index: 2;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 780px;
+  }
+
+  .hero-portrait {
+    width: 55%;
+    height: 62%;
+  }
+
+  .hero-signature {
+    display: none;
+  }
+
+  .hero-intro {
+    max-width: 150px;
+    bottom: 5%;
+  }
+
+  .decorative-ring {
+    width: 100px;
+    height: 100px;
+    border-width: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 700px;
+    padding-top: 35px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(48px, 12vw, 72px);
+    letter-spacing: -1px;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero-portrait {
+    width: 85%;
+    height: 52%;
+    bottom: 145px;
+  }
+
+  .hero-intro {
+    bottom: 25px;
+    max-width: 90%;
+  }
+
+  .hero-intro > svg {
+    display: none;
+  }
+
+  .sphere-one {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sphere-two {
+    left: 8%;
+  }
+
+  .decorative-ring {
+    right: 2%;
+    bottom: 24%;
+  }
+}

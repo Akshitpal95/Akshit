@@ -1,0 +1,508 @@
+.work-page {
+  max-width: 1600px;
+  margin: auto;
+  padding: 40px 5% 50px;
+}
+
+/* Editorial heading */
+
+.gallery-heading {
+  text-align: center;
+}
+
+.gallery-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.gallery-heading h1 {
+  font-size: clamp(50px, 7vw, 105px);
+  letter-spacing: -4px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.gallery-heading h1 em {
+  color: var(--orange);
+}
+
+.gallery-heading p {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.gallery-star {
+  width: 32px;
+  height: 32px;
+  color: var(--orange);
+  fill: var(--orange);
+  margin-left: 15px;
+}
+
+/* 3D gallery environment */
+
+.gallery-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 20px;
+  background: radial-gradient(
+    ellipse at center,
+    #e2d5c0 0%,
+    var(--cream) 70%
+  );
+  border-radius: 40px;
+  outline-offset: 4px;
+  touch-action: pan-y;
+}
+
+.gallery-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.glow-one {
+  width: 280px;
+  height: 280px;
+  background: #ff684645;
+  top: 20%;
+  left: 10%;
+}
+
+.glow-two {
+  width: 300px;
+  height: 300px;
+  background: #30493435;
+  right: 10%;
+  bottom: 0;
+}
+
+/* Coverflow layout */
+
+.coverflow {
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  height: 620px;
+  position: relative;
+}
+
+/* Frosted-glass card */
+
+.glass-project-card {
+  grid-area: 1 / 1;
+
+  width: min(440px, 80%);
+  padding: 14px;
+
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.25)
+  );
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+
+  box-shadow:
+    0 30px 60px #392d251f,
+    inset 0 1px 2px #ffffff;
+
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.glass-project-card.active {
+  cursor: default;
+  box-shadow:
+    0 35px 65px #392d2530,
+    inset 0 1px 2px white;
+}
+
+/* Small card details */
+
+.glass-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 15px;
+}
+
+.glass-card-top span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.glass-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 12px #ff684670;
+}
+
+/* Project mockup */
+
+.glass-preview {
+  width: 100%;
+  aspect-ratio: 1.15;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 19px;
+  overflow: hidden;
+}
+
+/* Extract a single panel from the generated triptych */
+
+.composite-preview {
+  aspect-ratio: 1;
+  background-size: 300% 100%;
+}
+
+/* Card information */
+
+.glass-card-content {
+  padding: 20px 12px 12px;
+  text-align: center;
+}
+
+.glass-category {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.glass-card-content h2 {
+  font-family: 'Bodoni Moda', var(--font-heading);
+  font-size: 38px;
+  line-height: 1;
+  margin: 12px 0;
+}
+
+.glass-card-content p {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.75;
+  margin-bottom: 20px;
+}
+
+/* Glossy GitHub button */
+
+.repository-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 12px 20px;
+  border-radius: 40px;
+
+  background: linear-gradient(
+    160deg,
+    #ffb393,
+    #e97d54
+  );
+
+  color: #4b2010;
+  font-size: 12px;
+  font-weight: 600;
+
+  border: 1px solid #ffd1ba;
+
+  box-shadow:
+    inset 0 2px 4px #ffffff65,
+    0 6px 15px #c55c3435;
+}
+
+.repository-button svg:first-child {
+  padding: 5px;
+  box-sizing: content-box;
+  background: #ffffff50;
+  border-radius: 50%;
+}
+
+/* Floating carousel controls */
+
+.gallery-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  width: fit-content;
+  padding: 8px;
+  margin: 10px auto 20px;
+
+  background: #ffffff55;
+  backdrop-filter: blur(20px);
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px #0000000c;
+}
+
+.gallery-navigation button {
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff90;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--black);
+  transition: 0.3s ease;
+}
+
+.gallery-navigation button:not(:disabled):hover {
+  background: var(--orange);
+  color: white;
+}
+
+.gallery-navigation button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.gallery-counter {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gallery-counter span {
+  opacity: 0.3;
+}
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gallery-dots button {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 20px;
+  background: #17171730;
+  transition: 0.3s ease;
+}
+
+.gallery-dots button.selected {
+  width: 25px;
+  background: var(--orange);
+}
+
+.gallery-hint {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .work-page {
+    padding: 30px 3% 40px;
+  }
+
+  .gallery-heading h1 {
+    letter-spacing: -2px;
+  }
+
+  .gallery-star {
+    width: 22px;
+    height: 22px;
+  }
+
+  .gallery-stage {
+    border-radius: 25px;
+  }
+
+  .coverflow {
+    height: 500px;
+    perspective: 900px;
+  }
+
+  .glass-project-card {
+    width: 78%;
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  .glass-preview {
+    border-radius: 14px;
+  }
+
+  .glass-card-content h2 {
+    font-size: 29px;
+  }
+
+  .glass-card-content p {
+    font-size: 12px;
+  }
+}
+/* Improved gallery layout */
+
+.work-page {
+  width: 100%;
+  max-width: none;
+  padding: 40px 0 60px;
+}
+
+.gallery-heading {
+  padding: 0 5%;
+}
+
+.gallery-stage {
+  width: 100%;
+  margin: 10px auto 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.coverflow {
+  width: 100%;
+  height: auto;
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  perspective: 1600px;
+  padding: 35px 0 70px;
+}
+
+/* Consistent card dimensions */
+
+.glass-project-card {
+  width: min(440px, 78vw);
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-preview {
+  aspect-ratio: 1.15;
+}
+
+.glass-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.repository-button {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* Keep controls below the gallery */
+
+.gallery-navigation {
+  position: relative;
+  z-index: 20;
+  margin: 15px auto 25px;
+}
+
+.gallery-dots {
+  margin-top: 20px;
+}
+
+.gallery-hint {
+  margin-top: 18px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .coverflow {
+    min-height: 690px;
+  }
+
+  .glass-project-card {
+    width: min(390px, 78vw);
+    min-height: 560px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .coverflow {
+    min-height: 540px;
+    padding: 25px 0 45px;
+  }
+
+  .glass-project-card {
+    width: 76vw;
+    min-height: 460px;
+  }
+
+  .glass-card-content h2 {
+    font-size: 28px;
+  }
+
+  .gallery-navigation {
+    margin-top: 10px;
+  }
+}
+/* Fix image bleeding and overlapping content */
+
+.glass-project-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(244, 239, 227, 0.85)
+  );
+  background-image: none;
+}
+
+.glass-card-top {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.glass-preview {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  border-radius: 18px;
+}
+
+.glass-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 24px 12px 16px;
+  background: transparent;
+}
+
+.glass-card-content h2,
+.glass-card-content p,
+.glass-category {
+  position: relative;
+  z-index: 3;
+}
+
+.repository-button {
+  position: relative;
+  z-index: 4;
+}

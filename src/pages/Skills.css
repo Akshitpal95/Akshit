@@ -1,0 +1,210 @@
+.skills-page {
+  max-width: 1500px;
+  margin: auto;
+  padding: 45px 7% 70px;
+}
+
+/* Editorial heading */
+
+.skills-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.skills-heading > span {
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.skills-heading h1 {
+  font-size: clamp(45px, 7vw, 100px);
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.skills-heading h1 em {
+  color: var(--orange);
+}
+
+.skills-heading p {
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+.skills-star {
+  width: 30px;
+  height: 30px;
+  margin-left: 12px;
+  color: var(--orange);
+  fill: var(--orange);
+}
+
+/* Bento grid */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.skill-card {
+  position: relative;
+  min-height: 260px;
+  padding: 28px;
+  border-radius: 25px;
+  overflow: hidden;
+
+  border: 1px solid #ffffffb0;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff90,
+    #ffffff20
+  );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 15px 35px #00000008,
+    inset 0 1px 1px #ffffff;
+}
+
+/* Card themes */
+
+.skill-green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.skill-orange {
+  background: linear-gradient(
+    145deg,
+    #ffad87,
+    var(--orange)
+  );
+  color: var(--black);
+}
+
+/* Card header */
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.skill-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+
+  display: grid;
+  place-items: center;
+
+  background: #ffffff30;
+  border: 1px solid #ffffff60;
+}
+
+.skill-number {
+  font-size: 12px;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.skill-card h2 {
+  font-family: var(--font-heading);
+  font-size: 29px;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+/* Technology badges */
+
+.skill-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-technologies span {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 30px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: default;
+  transition: background 0.3s;
+}
+
+.skill-technologies span:hover {
+  background: #ffffff35;
+}
+
+/* Decorative learning card */
+
+.skill-learning {
+  position: relative;
+  padding: 28px;
+  min-height: 260px;
+  border: 1px dashed #17171760;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skill-learning svg {
+  color: var(--orange);
+  fill: var(--orange);
+  margin-bottom: 20px;
+}
+
+.skill-learning h2 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.skill-learning h2 em {
+  color: var(--orange);
+}
+
+.skill-learning p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 18px;
+  max-width: 270px;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .skills-page {
+    padding: 30px 5%;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-heading h1 {
+    letter-spacing: -1px;
+  }
+
+  .skill-card {
+    min-height: 230px;
+    padding: 25px;
+  }
+}
